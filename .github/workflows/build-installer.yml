@@ -1,0 +1,64 @@
+name: Build Windows installer
+
+# Собирает .exe-установщик на Windows-раннере и коммитит его обратно
+# в папку release/ этого же репозитория. После git pull установщик уже на месте.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches:
+      - main
+      - 'claude/**'
+    paths-ignore:
+      # Не запускаемся на собственный коммит с установщиком (защита от петли).
+      - 'release/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build installer
+        run: npm run dist
+
+      - name: Stage installer into release/
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release | Out-Null
+          Get-ChildItem -Path release -Filter *.exe -ErrorAction SilentlyContinue | Remove-Item -Force
+          $installer = Get-ChildItem -Path dist -Filter *setup*.exe -Recurse | Select-Object -First 1
+          if (-not $installer) { Write-Error 'Installer .exe not found in dist/'; exit 1 }
+          Copy-Item $installer.FullName -Destination release/
+          Write-Host "Staged: $($installer.Name)"
+
+      - name: Commit installer back to repo
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f release/*.exe
+          if git diff --staged --quiet; then
+            echo "Installer unchanged, nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore: update Windows installer [skip ci]"
+          # Коммит идёт в ту же ветку, на которой запустился workflow.
+          git push origin HEAD:${GITHUB_REF_NAME}
