@@ -1,18 +1,12 @@
 name: Release
 
-# Собирает .exe-установщик на Windows-раннере и публикует его в GitHub Releases.
-# Пользователю достаточно открыть страницу Releases и скачать установщик.
-#
-# Запустить можно двумя способами:
-#   - вручную: вкладка Actions -> Release -> Run workflow;
-#   - тегом версии: git tag v1.0.0 && git push origin v1.0.0
+# Builds the Windows installer on a Windows runner and publishes it to
+# GitHub Releases. Trigger manually (Actions -> Release -> Run workflow)
+# or by pushing a version tag (e.g. git push origin v1.0.0).
 
 on:
   workflow_dispatch: {}
   push:
-    branches:
-      - main
-      - 'claude/**'
     tags:
       - 'v*'
 

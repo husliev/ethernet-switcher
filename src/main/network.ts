@@ -99,7 +99,7 @@ function pingHost(ip: string): void {
 function adapterLabelFor(localAddresses: string[]): string {
   const adapters = getAdapters()
   const local = localAddresses.find((a) => !LOOPBACK.has(a))
-  if (!local) return 'Авто'
+  if (!local) return 'Auto'
   const match = adapters.find((a) => a.ip === local)
   return match ? match.name : local
 }
@@ -201,6 +201,7 @@ export async function getNetworkProcesses(): Promise<NetworkProcess[]> {
     if (!remoteByPid.has(pid)) lastPerf.delete(pid)
   }
 
-  result.sort((a, b) => b.rxSpeed + b.txSpeed - (a.rxSpeed + a.txSpeed) || a.name.localeCompare(b.name))
+  // Stable alphabetical order so rows never jump around between refreshes.
+  result.sort((a, b) => a.name.localeCompare(b.name) || a.pid - b.pid)
   return result
 }

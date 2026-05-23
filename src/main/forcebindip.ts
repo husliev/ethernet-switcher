@@ -78,24 +78,24 @@ function killProcess(pid: number): Promise<void> {
  */
 export async function rebindProcess(req: RebindRequest): Promise<RebindResult> {
   if (process.platform !== 'win32') {
-    return { ok: false, message: 'ForceBindIP доступен только в Windows.' }
+    return { ok: false, message: 'ForceBindIP is only available on Windows.' }
   }
   if (!isValidIpv4(req.adapterIp)) {
-    return { ok: false, message: `Некорректный IP адаптера: ${req.adapterIp}` }
+    return { ok: false, message: `Invalid adapter IP: ${req.adapterIp}` }
   }
 
   let info: ProcInfo | null
   try {
     info = await getProcessInfo(req.pid)
   } catch (e) {
-    return { ok: false, message: `Не удалось получить данные процесса: ${(e as Error).message}` }
+    return { ok: false, message: `Failed to read process info: ${(e as Error).message}` }
   }
 
   const exePath = info?.ExecutablePath
   if (!exePath || !existsSync(exePath)) {
     return {
       ok: false,
-      message: `Путь к "${req.processName}" не найден (нужны права администратора).`
+      message: `Executable path for "${req.processName}" not found (administrator rights required).`
     }
   }
 
@@ -103,14 +103,14 @@ export async function rebindProcess(req: RebindRequest): Promise<RebindResult> {
   if (!forceBindIp) {
     return {
       ok: false,
-      message: `ForceBindIP не найден в ${FORCEBINDIP_DIR}.`
+      message: `ForceBindIP not found in ${FORCEBINDIP_DIR}.`
     }
   }
 
   try {
     await killProcess(req.pid)
   } catch (e) {
-    return { ok: false, message: `Не удалось завершить процесс: ${(e as Error).message}` }
+    return { ok: false, message: `Failed to terminate the process: ${(e as Error).message}` }
   }
 
   try {
@@ -122,11 +122,11 @@ export async function rebindProcess(req: RebindRequest): Promise<RebindResult> {
     })
     child.unref()
   } catch (e) {
-    return { ok: false, message: `Не удалось запустить через ForceBindIP: ${(e as Error).message}` }
+    return { ok: false, message: `Failed to launch via ForceBindIP: ${(e as Error).message}` }
   }
 
   return {
     ok: true,
-    message: `${req.processName} перезапущен с привязкой к ${req.adapterIp}.`
+    message: `${req.processName} restarted and bound to ${req.adapterIp}.`
   }
 }

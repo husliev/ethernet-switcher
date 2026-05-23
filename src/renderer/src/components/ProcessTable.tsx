@@ -4,7 +4,7 @@ import { AdapterSelect } from './AdapterSelect'
 interface Props {
   processes: NetworkProcess[]
   adapters: NetworkAdapter[]
-  /** Map of app name -> pinned adapter IP (from settings). */
+  // Map of app name -> pinned adapter IP (from settings).
   pinned: Record<string, string>
   busy: Set<string>
   onSelectAdapter: (proc: NetworkProcess, adapterIp: string) => void
@@ -30,19 +30,19 @@ export function ProcessTable({
   onSelectAdapter
 }: Props): JSX.Element {
   if (processes.length === 0) {
-    return <div className="empty">Нет процессов с активными интернет-подключениями</div>
+    return <div className="empty">No processes with active internet connections</div>
   }
 
   return (
     <table>
       <thead>
         <tr>
-          <th>Процесс</th>
-          <th>Пинг (ms)</th>
-          <th>Приём (KB/s)</th>
-          <th>Отдача (KB/s)</th>
-          <th>Текущий адаптер</th>
-          <th>Адаптер привязки</th>
+          <th>Process</th>
+          <th>Ping (ms)</th>
+          <th>Download (KB/s)</th>
+          <th>Upload (KB/s)</th>
+          <th>Current adapter</th>
+          <th>Bind to adapter</th>
         </tr>
       </thead>
       <tbody>

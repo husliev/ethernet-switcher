@@ -1,7 +1,7 @@
 {
   "name": "ethernet-switcher",
   "version": "1.0.0",
-  "description": "Утилита управления сетевыми подключениями приложений (ForceBindIP)",
+  "description": "Bind individual applications to a chosen network adapter on Windows via ForceBindIP",
   "main": "./out/main/index.js",
   "author": "ethernet-switcher",
   "license": "MIT",

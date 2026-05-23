@@ -16,33 +16,33 @@ export function Settings({
   return (
     <div className="settings" onClick={onClose}>
       <div className="settings-panel" onClick={(e) => e.stopPropagation()}>
-        <h2>Настройки</h2>
+        <h2>Settings</h2>
 
         <div className="setting-row">
           <div>
-            <label>Тема оформления</label>
-            <div className="hint">Сохраняется между запусками</div>
+            <label>Theme</label>
+            <div className="hint">Saved between launches</div>
           </div>
           <div className="switch-group">
             <button
               className={settings.theme === 'dark' ? 'active' : ''}
               onClick={() => onThemeChange('dark')}
             >
-              Тёмная
+              Dark
             </button>
             <button
               className={settings.theme === 'light' ? 'active' : ''}
               onClick={() => onThemeChange('light')}
             >
-              Светлая
+              Light
             </button>
           </div>
         </div>
 
         <div className="setting-row">
           <div>
-            <label htmlFor="autostart">Запуск при старте Windows</label>
-            <div className="hint">Добавляет приложение в автозагрузку</div>
+            <label htmlFor="autostart">Launch on Windows startup</label>
+            <div className="hint">Adds the app to autostart</div>
           </div>
           <input
             id="autostart"
@@ -54,17 +54,17 @@ export function Settings({
 
         <div className="setting-row">
           <div>
-            <label>Запомненные привязки</label>
+            <label>Saved bindings</label>
             <div className="hint">
               {Object.keys(settings.adapterByApp).length === 0
-                ? 'Пока нет сохранённых привязок'
-                : `${Object.keys(settings.adapterByApp).length} приложений`}
+                ? 'No saved bindings yet'
+                : `${Object.keys(settings.adapterByApp).length} apps`}
             </div>
           </div>
         </div>
 
         <button className="icon-btn" onClick={onClose} style={{ marginTop: 'auto' }}>
-          Закрыть
+          Close
         </button>
       </div>
     </div>

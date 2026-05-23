@@ -15,7 +15,7 @@ export function AdapterSelect({ adapters, value, disabled, onChange }: Props): J
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}
     >
-      <option value="">Авто (по умолчанию)</option>
+      <option value="">Auto (default)</option>
       {adapters.map((a) => (
         <option key={a.ip} value={a.ip}>
           {a.name} — {a.ip}

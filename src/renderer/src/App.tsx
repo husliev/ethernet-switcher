@@ -71,7 +71,7 @@ function App(): JSX.Element {
       setSettings(updated)
 
       if (!adapterIp) {
-        flash(`Привязка для ${proc.name} сброшена.`, 'ok')
+        flash(`Binding for ${proc.name} cleared.`, 'ok')
         return
       }
 
@@ -108,13 +108,13 @@ function App(): JSX.Element {
         <h1>Ethernet Switcher</h1>
         <span className="status">
           {lastUpdate
-            ? `${processes.length} процессов • обновлено ${new Date(
+            ? `${processes.length} processes • updated ${new Date(
                 lastUpdate
               ).toLocaleTimeString()}`
-            : 'Загрузка…'}
+            : 'Loading…'}
         </span>
         <button className="icon-btn" onClick={() => setShowSettings(true)}>
-          Настройки
+          Settings
         </button>
       </div>
 
