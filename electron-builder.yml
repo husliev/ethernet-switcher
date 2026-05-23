@@ -1,0 +1,36 @@
+appId: com.ethernetswitcher.app
+productName: Ethernet Switcher
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml,package-lock.json,yarn.lock}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  # ForceBindIP installer is embedded into the NSIS installer, not the app payload.
+  - '!ForceBindIP-*.exe'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  # Per-process rebinding via ForceBindIP and editing the autostart registry
+  # benefit from elevation. Request admin on launch.
+  requestedExecutionLevel: requireAdministrator
+  artifactName: ${productName}-${version}-setup.${ext}
+nsis:
+  oneClick: false
+  # Per-machine install elevates via UAC, so the bundled ForceBindIP setup can
+  # write to Program Files without a second prompt.
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  include: build/installer.nsh
+publish:
+  provider: github
+  owner: husliev
+  repo: ethernet-switcher
+  # Publish a normal (non-draft) release so /releases/latest always resolves.
+  releaseType: release
