@@ -55,15 +55,17 @@ Wi‑Fi, LTE‑модем, VPN) и хочется пустить конкрет�
 2. Скачай файл `Ethernet Switcher-<версия>-setup.exe`.
 3. Запусти установщик и следуй шагам мастера.
 
-Готово — иконка приложения появится в меню «Пуск». Перед использованием убедись,
-что установлен [ForceBindIP](#требования).
+Готово — иконка приложения появится в меню «Пуск».
+[ForceBindIP](https://r1ch.net/projects/forcebindip) ставить отдельно **не
+нужно**: наш установщик ставит его автоматически (если он ещё не установлен).
 
 ## Требования
 
 - **Windows** — функции опираются на PowerShell и ForceBindIP.
-- **[ForceBindIP](https://r1ch.net/projects/forcebindip)**, установленный в
-  `C:\Program Files (x86)\ForceBindIP` (поддерживаются `ForceBindIP.exe` и
-  `ForceBindIP64.exe`).
+- **[ForceBindIP](https://r1ch.net/projects/forcebindip)** — входит в установщик
+  и ставится автоматически в `C:\Program Files (x86)\ForceBindIP`. Отдельно
+  скачивать не нужно (при сборке из исходников установщик ForceBindIP лежит в
+  `ForceBindIP-1.32-Setup.exe` в корне репозитория).
 - **Права администратора** — нужны для перезапуска чужих процессов и записи в
   автозагрузку. Установщик помечен как `requireAdministrator`.
 
