@@ -1,55 +1,85 @@
+<div align="center">
+
 # Ethernet Switcher
 
-Утилита для Windows на Electron + React, которая показывает запущенные процессы
-с активными интернет-подключениями и позволяет привязать любой из них к
-выбранному сетевому адаптеру через **ForceBindIP**.
+**Привязка отдельных приложений к нужному сетевому адаптеру в Windows — в пару кликов.**
+
+[![Build Windows installer](https://github.com/husliev/ethernet-switcher/actions/workflows/build-installer.yml/badge.svg)](https://github.com/husliev/ethernet-switcher/actions/workflows/build-installer.yml)
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](#требования)
+[![Electron](https://img.shields.io/badge/Electron-31-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](#лицензия)
+
+</div>
+
+---
+
+Десктоп-утилита, которая в реальном времени показывает запущенные приложения с
+активными интернет-подключениями и позволяет «перекинуть» любое из них на
+выбранный сетевой адаптер. Под капотом — перезапуск процесса через
+[ForceBindIP](https://r1ch.net/projects/forcebindip) с привязкой всех его
+сокетов к IP нужного интерфейса. Удобно, когда несколько каналов (Ethernet,
+Wi‑Fi, LTE‑модем, VPN) и хочется пустить конкретную программу через конкретный
+из них.
 
 ## Возможности
 
-- Таблица процессов с активными TCP-подключениями, обновление раз в секунду:
-  - иконка и название процесса;
-  - пинг (ms) до самого активного удалённого адреса;
+- **Живой список процессов** с интернет-трафиком, обновление раз в секунду.
+- По каждому процессу видно:
+  - иконку и название;
+  - пинг (ms) до самого активного удалённого хоста;
   - скорость приёма и отдачи (KB/s);
   - текущий сетевой адаптер;
   - выпадающий список адаптеров (название + IP) для привязки.
-- При выборе адаптера процесс перезапускается через ForceBindIP с привязкой
-  всех его сокетов к IP выбранного адаптера.
-- Настройки:
-  - запоминание выбранного адаптера для каждого приложения (в JSON);
-  - галочка «Запуск при старте Windows» (автозагрузка);
-  - переключатель темы тёмная / светлая, выбор сохраняется.
-- По умолчанию тёмная тема, минималистичный интерфейс.
+- **Привязка к адаптеру** одним выбором — процесс перезапускается через
+  ForceBindIP уже с нужным IP.
+- **Запоминание выбора** для каждого приложения (хранится в JSON).
+- **Автозагрузка** — галочка «Запуск при старте Windows».
+- **Тёмная / светлая тема**, выбор сохраняется. По умолчанию — тёмная.
+- Минималистичный интерфейс без лишнего.
 
-## Требования
+## Скриншот
 
-- **Windows** (функции опираются на PowerShell и ForceBindIP).
-- **ForceBindIP**, установленный в `C:\Program Files (x86)\ForceBindIP`
-  (поддерживаются как `ForceBindIP.exe`, так и `ForceBindIP64.exe`).
-  Скачать: https://r1ch.net/projects/forcebindip
-- **Права администратора** — нужны для перезапуска чужих процессов и записи
-  в автозагрузку. Установщик помечен как `requireAdministrator`.
+> _Скриншот будет добавлен позже._
+>
+> <!-- ![Главный экран](docs/screenshot.png) -->
 
-## Как получить готовый установщик
+## Установка
 
-При пуше в ветку GitHub Actions собирает установщик на Windows-раннере и
-кладёт `.exe` в папку `release/` этого же репозитория. Достаточно обновить репу:
+### Способ 1. Готовый установщик из репозитория
+
+При каждом изменении GitHub Actions собирает установщик на Windows-раннере и
+кладёт его в папку [`release/`](release). Достаточно:
 
 ```bash
 git pull
 ```
 
-После этого запусти `release/Ethernet Switcher-<версия>-setup.exe`.
+затем запустить `release/Ethernet Switcher-<версия>-setup.exe`.
 
-> Чтобы CI мог коммитить установщик обратно, в репозитории должно быть
-> включено **Settings → Actions → General → Workflow permissions →
-> Read and write permissions**. Запустить сборку вручную можно во вкладке
-> **Actions → Build Windows installer → Run workflow**.
+### Способ 2. Артефакт сборки
 
-## Сборка вручную
+Можно скачать установщик со страницы
+[Actions → Build Windows installer](https://github.com/husliev/ethernet-switcher/actions/workflows/build-installer.yml):
+открой последний успешный запуск и возьми готовый `.exe`.
 
-Нужен Node.js 20+. На машине с Windows:
+## Требования
+
+- **Windows** — функции опираются на PowerShell и ForceBindIP.
+- **[ForceBindIP](https://r1ch.net/projects/forcebindip)**, установленный в
+  `C:\Program Files (x86)\ForceBindIP` (поддерживаются `ForceBindIP.exe` и
+  `ForceBindIP64.exe`).
+- **Права администратора** — нужны для перезапуска чужих процессов и записи в
+  автозагрузку. Установщик помечен как `requireAdministrator`.
+
+## Сборка из исходников
+
+Понадобится [Node.js](https://nodejs.org/) 20+ и Windows:
 
 ```bash
+git clone https://github.com/husliev/ethernet-switcher.git
+cd ethernet-switcher
 npm install
 npm run dist
 ```
@@ -60,10 +90,21 @@ npm run dist
 
 ```bash
 npm install
-npm run dev        # запуск в режиме разработки (HMR)
+npm run dev        # запуск с горячей перезагрузкой
 npm run typecheck  # проверка типов (main + renderer)
 npm run build      # сборка бандлов без упаковки в .exe
 ```
+
+## Как это работает
+
+| Что | Чем |
+| --- | --- |
+| Список сетевых процессов | `Get-NetTCPConnection` (установленные соединения, не-loopback) |
+| Сетевые адаптеры | `os.networkInterfaces()` (IPv4) |
+| Скорость приёма/отдачи | дельта счётчиков `Win32_PerfRawData_PerfProc_Process` |
+| Пинг | системная утилита `ping` до активного хоста |
+| Привязка к адаптеру | перезапуск процесса через `ForceBindIP -i <IP>` |
+| Хранение настроек | `electron-store` → `config.json` в `%APPDATA%` |
 
 ## Структура проекта
 
@@ -73,16 +114,28 @@ src/
   preload/     безопасный мост contextBridge между main и renderer
   renderer/    интерфейс на React (таблица процессов, настройки)
   shared/      общие типы для main и renderer
+.github/
+  workflows/   CI-сборка установщика на Windows-раннере
 ```
 
-## Технические замечания
+## Стек
 
-- Список сетевых процессов строится по `Get-NetTCPConnection` (только
-  установленные соединения с не-loopback адресами).
-- Список адаптеров — через `os.networkInterfaces()` (IPv4).
-- Скорость приёма/отдачи берётся из счётчиков ввода-вывода процесса
-  (`Win32_PerfRawData_PerfProc_Process`) как дельта между замерами. Эти счётчики
-  включают весь I/O процесса, а не только сетевой, — точного per-process
-  сетевого счётчика в Windows без ETW нет, поэтому значение приблизительное.
-- Выбор адаптера, тема и автозагрузка хранятся в `config.json`
-  (`%APPDATA%/ethernet-switcher`) через `electron-store`.
+Electron · React · TypeScript · Vite (electron-vite) · electron-builder ·
+electron-store
+
+## Ограничения
+
+Скорость приёма/отдачи берётся из счётчиков ввода-вывода процесса
+(`Win32_PerfRawData_PerfProc_Process`). Эти счётчики включают **весь** I/O
+процесса, а не только сетевой — точного per-process сетевого счётчика в Windows
+без ETW нет, поэтому значение приблизительное.
+
+## Дисклеймер
+
+Утилита перезапускает процессы и меняет привязку сетевых сокетов. Используйте на
+свой риск. Для перезапуска приложение завершает выбранный процесс — убедитесь,
+что несохранённые данные в нём не потеряются.
+
+## Лицензия
+
+[MIT](LICENSE)
