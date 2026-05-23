@@ -23,3 +23,9 @@ nsis:
   perMachine: false
   allowToChangeInstallationDirectory: true
   deleteAppDataOnUninstall: false
+publish:
+  provider: github
+  owner: husliev
+  repo: ethernet-switcher
+  # Publish a normal (non-draft) release so /releases/latest always resolves.
+  releaseType: release

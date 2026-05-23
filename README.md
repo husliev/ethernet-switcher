@@ -4,7 +4,9 @@
 
 **Привязка отдельных приложений к нужному сетевому адаптеру в Windows — в пару кликов.**
 
-[![Build Windows installer](https://github.com/husliev/ethernet-switcher/actions/workflows/build-installer.yml/badge.svg)](https://github.com/husliev/ethernet-switcher/actions/workflows/build-installer.yml)
+[![Скачать последнюю версию](https://img.shields.io/github/v/release/husliev/ethernet-switcher?label=Скачать&style=for-the-badge&logo=github)](https://github.com/husliev/ethernet-switcher/releases/latest)
+
+[![Release](https://github.com/husliev/ethernet-switcher/actions/workflows/build-installer.yml/badge.svg)](https://github.com/husliev/ethernet-switcher/actions/workflows/build-installer.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6)](#требования)
 [![Electron](https://img.shields.io/badge/Electron-31-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
@@ -47,22 +49,14 @@ Wi‑Fi, LTE‑модем, VPN) и хочется пустить конкрет�
 
 ## Установка
 
-### Способ 1. Готовый установщик из репозитория
+1. Открой страницу
+   **[Releases → Latest](https://github.com/husliev/ethernet-switcher/releases/latest)**
+   (или нажми бейдж «Скачать» вверху).
+2. Скачай файл `Ethernet Switcher-<версия>-setup.exe`.
+3. Запусти установщик и следуй шагам мастера.
 
-При каждом изменении GitHub Actions собирает установщик на Windows-раннере и
-кладёт его в папку [`release/`](release). Достаточно:
-
-```bash
-git pull
-```
-
-затем запустить `release/Ethernet Switcher-<версия>-setup.exe`.
-
-### Способ 2. Артефакт сборки
-
-Можно скачать установщик со страницы
-[Actions → Build Windows installer](https://github.com/husliev/ethernet-switcher/actions/workflows/build-installer.yml):
-открой последний успешный запуск и возьми готовый `.exe`.
+Готово — иконка приложения появится в меню «Пуск». Перед использованием убедись,
+что установлен [ForceBindIP](#требования).
 
 ## Требования
 
@@ -85,6 +79,22 @@ npm run dist
 ```
 
 Готовый установщик появится в папке `dist/`.
+
+## Публикация новой версии (для мейнтейнера)
+
+Установщик автоматически собирается на Windows-раннере и публикуется в
+[GitHub Releases](https://github.com/husliev/ethernet-switcher/releases). Запуск:
+
+- **Кнопкой:** вкладка **Actions → Release → Run workflow**; либо
+- **тегом версии:**
+
+  ```bash
+  npm version patch        # поднимет версию в package.json и создаст тег
+  git push --follow-tags
+  ```
+
+После успешной сборки релиз с `.exe` появится в Releases, а бейдж «Скачать»
+автоматически укажет на новую версию.
 
 ## Разработка
 
